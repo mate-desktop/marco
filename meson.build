@@ -294,7 +294,7 @@ if get_option('sm') and sm_dep.found() and ice_dep.found()
 endif
 
 gdk_pixbuf_csource = find_program('gdk-pixbuf-csource')
-zenity = find_program('zenity')
+dialog = find_program('xenity', 'zenity')
 
 libxext = cc.find_library('Xext', required: false)
 if build_xsync

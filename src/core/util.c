@@ -531,6 +531,20 @@ meta_gravity_to_string (int gravity)
     }
 }
 
+static const char *
+get_dialog_program (void)
+{
+  char *path = g_find_program_in_path ("xenity");
+
+  if (path != NULL)
+    {
+      g_free (path);
+      return "xenity";
+    }
+
+  return "zenity";
+}
+
 GPid
 meta_show_dialog (const char *type,
                   const char *message,
@@ -550,13 +564,19 @@ meta_show_dialog (const char *type,
                                 (17 +
                                  g_slist_length (columns)*2 +
                                  g_slist_length (entries)));
+  const char *dialog_program = get_dialog_program ();
 
-  argvl[i++] = "zenity";
+  argvl[i++] = dialog_program;
   argvl[i++] = type;
-  argvl[i++] = "--display";
-  argvl[i++] = display;
-  argvl[i++] = "--class";
-  argvl[i++] = "marco-dialog";
+
+  if (g_str_equal (dialog_program, "xenity"))
+    {
+      argvl[i++] = "--display";
+      argvl[i++] = display;
+      argvl[i++] = "--class";
+      argvl[i++] = "marco-dialog";
+    }
+
   argvl[i++] = "--title";
   /* Translators: This is the title used on dialog boxes */
   argvl[i++] = _("Marco");
@@ -648,16 +668,22 @@ meta_show_entry_dialog(const char *message,
   GPid child_pid;
   gint stdout_fd;
   const char **argvl = g_malloc (sizeof (char *) * (17));
+  const char *dialog_program = get_dialog_program ();
 
-  argvl[i++] = "zenity";
+  argvl[i++] = dialog_program;
   argvl[i++] = "--entry";
-  argvl[i++] = "--display";
-  argvl[i++] = display;
-  argvl[i++] = "--class";
-  argvl[i++] = "marco-dialog";
+
+  if (g_str_equal (dialog_program, "xenity"))
+    {
+      argvl[i++] = "--display";
+      argvl[i++] = display;
+      argvl[i++] = "--class";
+      argvl[i++] = "marco-dialog";
+    }
+
   argvl[i++] = "--title";
   /* Translators: This is the title used on dialog boxes */
-  argvl[i++] = _ ("Marco");
+  argvl[i++] = _("Marco");
   argvl[i++] = "--text";
   argvl[i++] = message;
 

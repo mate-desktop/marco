@@ -419,9 +419,9 @@ fi
 
 AC_SUBST(GDK_PIXBUF_CSOURCE)
 
-AC_PATH_PROG(ZENITY, zenity, no)
-if test x"$ZENITY" = xno; then
-  AC_MSG_ERROR([zenity not found in your path - needed for dialogs])
+AC_PATH_PROGS(DIALOG, [xenity zenity], no)
+if test x"$DIALOG" = xno; then
+  AC_MSG_ERROR([neither xenity nor zenity found in your path - needed for dialogs])
 fi
 
 # Use yelp-tools:
