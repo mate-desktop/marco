@@ -90,7 +90,6 @@ test_args = [
   #'-Wuninitialized',
   #'-Wunused-but-set-variable',
   #'-Wwrite-strings'
-  '-Wall',
   #'-ansi',
   ]
 
