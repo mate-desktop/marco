@@ -90,7 +90,6 @@ test_args = [
   #'-Wuninitialized',
   #'-Wunused-but-set-variable',
   #'-Wwrite-strings'
-  '-Wall',
   #'-ansi',
   ]
 
@@ -335,9 +334,17 @@ summary = [
   '',
 ]
 
-meson.add_install_script(
-  'meson_post_install.py',
-  libdir, datadir,
-)
+if meson.version().version_compare('>=0.59')
+  gnome.post_install(
+    glib_compile_schemas: true,
+    gtk_update_icon_cache: true,
+    update_desktop_database: true,
+  )
+else
+  meson.add_install_script(
+    'meson_post_install.py',
+    libdir, datadir,
+  )
+endif
 
 message('\n'.join(summary))
