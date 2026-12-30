@@ -3933,6 +3933,44 @@ fill_env (MetaPositionExprEnv *env,
   env->theme = meta_current_theme;
 }
 
+/* Show the layout with its end fading out. This does not use a gradient as
+ * source for the text, because some X drivers then leave holes in the frame.
+ */
+static void
+show_faded_layout (cairo_t       *cr,
+                   PangoLayout   *layout,
+                   const GdkRGBA *color,
+                   int            x,
+                   int            y,
+                   int            fade_end)
+{
+  const int fade_width = MIN (30, fade_end - x);
+  const int fade_start = fade_end - fade_width;
+  double clip_x1, clip_y1, clip_x2, clip_y2;
+  int i;
+
+  cairo_clip_extents (cr, &clip_x1, &clip_y1, &clip_x2, &clip_y2);
+
+  /* The opaque part first, then one pixel wide steps */
+  for (i = 0; i <= fade_width; i++)
+    {
+      double left = i == 0 ? clip_x1 : MAX (clip_x1, fade_start + i - 1);
+      double right = MIN (clip_x2, fade_start + i);
+
+      if (left >= right)
+        continue;
+
+      cairo_save (cr);
+      cairo_rectangle (cr, left, clip_y1, right - left, clip_y2 - clip_y1);
+      cairo_clip (cr);
+      cairo_set_source_rgba (cr, color->red, color->green, color->blue,
+                             color->alpha * (fade_width + 1 - i) / (fade_width + 1));
+      cairo_move_to (cr, x, y);
+      pango_cairo_show_layout (cr, layout);
+      cairo_restore (cr);
+    }
+}
+
 /* This code was originally rendering anti-aliased using X primitives, and
  * now has been switched to draw anti-aliased using cairo. In general, the
  * closest correspondence between X rendering and cairo rendering is given
@@ -4322,6 +4360,7 @@ meta_draw_op_draw_with_env (const MetaDrawOp    *op,
       if (info->title_layout)
         {
           int rx, ry;
+          gboolean fade = FALSE;
           PangoRectangle ink_rect, logical_rect;
 
           meta_color_spec_render (op->data.title.color_spec, style_gtk, &color);
@@ -4363,34 +4402,20 @@ meta_draw_op_draw_with_env (const MetaDrawOp    *op,
                 pango_layout_set_width (info->title_layout, PANGO_SCALE * ellipsize_width);
             }
           else if (rx - env->rect.x + env->title_width >= env->rect.width)
-          {
-            const double alpha_margin = 30.0;
-            int text_space = env->rect.x + env->rect.width -
+            fade = TRUE;
+
+          if (fade)
+            {
+              int fade_end = env->rect.x + env->rect.width -
                              (rx - env->rect.x) - env->right_width;
 
-            double startalpha = 1.0 - (alpha_margin/((double)text_space));
-
-            cairo_pattern_t *linpat;
-            linpat = cairo_pattern_create_linear (rx, ry, text_space,
-                                                  env->title_height);
-            cairo_pattern_add_color_stop_rgba (linpat, 0, color.red,
-                                                          color.green,
-                                                          color.blue,
-                                                          color.alpha);
-            cairo_pattern_add_color_stop_rgba (linpat, startalpha,
-                                                       color.red,
-                                                       color.green,
-                                                       color.blue,
-                                                       color.alpha);
-            cairo_pattern_add_color_stop_rgba (linpat, 1, color.red,
-                                                          color.green,
-                                                          color.blue, 0);
-            cairo_set_source(cr, linpat);
-            cairo_pattern_destroy(linpat);
-          }
-
-          cairo_move_to (cr, rx, ry);
-          pango_cairo_show_layout (cr, info->title_layout);
+              show_faded_layout (cr, info->title_layout, &color, rx, ry, fade_end);
+            }
+          else
+            {
+              cairo_move_to (cr, rx, ry);
+              pango_cairo_show_layout (cr, info->title_layout);
+            }
 
           /* Remove any ellipsization we might have set; will short-circuit
            * if the width is already -1 */
