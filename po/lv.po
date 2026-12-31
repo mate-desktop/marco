@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: marco 1.27.0\n"
 "Report-Msgid-Bugs-To: https://github.com/mate-desktop/marco\n"
 "POT-Creation-Date: 2023-09-01 20:14+0200\n"
-"PO-Revision-Date: 2026-11-18 17:18+0000\n"
+"PO-Revision-Date: 2026-11-30 08:58+0000\n"
 "Last-Translator: Rihards Prieditis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <https://translate.fedoraproject.org/projects/mate-"
 "desktop/applications/marco/lv/>\n"
@@ -848,8 +848,8 @@ msgid ""
 "If enabled, tiling a window will cycle through multiple different sizes by "
 "using the same keyboard shortcut multiple times in a row."
 msgstr ""
-"Ja ieslēgts, vairākas reizes pēc kārtas lietojot to pašu īsinājumtaustiņu, "
-"izklātais logs pārslēgsies starp vairākiem izmēriem."
+"Ja ieslēgts, vairākas reizes pēc kārtas lietojot to pašu saīsni, izklātais "
+"logs pārslēgsies starp vairākiem izmēriem."
 
 #: src/org.mate.marco.gschema.xml:196
 msgid "Window placement mode"
@@ -1292,7 +1292,7 @@ msgstr "Lietojamais X displejs"
 
 #: src/core/main.c:270
 msgid "Initialize session from savefile"
-msgstr "Inicializēt sesiju no saglabāšanas faila"
+msgstr "Inicializēt sesiju no saglabāšanas datnes"
 
 #: src/core/main.c:276
 msgid "Print version"
@@ -1419,22 +1419,22 @@ msgstr "Neizdevās izveidot mapi '%s': %s\n"
 #: src/core/session.c:858
 #, c-format
 msgid "Could not open session file '%s' for writing: %s\n"
-msgstr "Neizdevās atvērt sesijas failu '%s' rakstīšanai: %s\n"
+msgstr "Neizdevās atvērt sesijas datni '%s' rakstīšanai: %s\n"
 
 #: src/core/session.c:998
 #, c-format
 msgid "Error writing session file '%s': %s\n"
-msgstr "Kļūda, ierakstot sesijas failu '%s': %s\n"
+msgstr "Kļūda, ierakstot sesijas datni '%s': %s\n"
 
 #: src/core/session.c:1003
 #, c-format
 msgid "Error closing session file '%s': %s\n"
-msgstr "Kļūda, aizverot sesijas failu '%s': %s\n"
+msgstr "Kļūda, aizverot sesijas datni '%s': %s\n"
 
 #: src/core/session.c:1132
 #, c-format
 msgid "Failed to parse saved session file: %s\n"
-msgstr "Neizdevās parsēt saglabāto sesijas failu: %s\n"
+msgstr "Neizdevās parsēt saglabāto sesijas datni: %s\n"
 
 #: src/core/session.c:1181
 msgid "<marco_session> attribute seen but we already have the session ID"
@@ -1471,12 +1471,12 @@ msgstr "Neizdevās atvērt atkļūdošanas žurnālu: %s\n"
 #: src/core/util.c:113
 #, c-format
 msgid "Failed to fdopen() log file %s: %s\n"
-msgstr "Neizdevās fdopen() žurnālfailu %s: %s\n"
+msgstr "Neizdevās fdopen() žurnāldatni %s: %s\n"
 
 #: src/core/util.c:119
 #, c-format
 msgid "Opened log file %s\n"
-msgstr "Atvērts žurnālfails %s\n"
+msgstr "Atvērta žurnāldatne %s\n"
 
 #: src/core/util.c:138 src/tools/marco-message.c:172
 msgid "Marco was compiled without support for verbose mode\n"
@@ -2409,7 +2409,7 @@ msgid ""
 "\"version\" attribute cannot be used in metacity-theme-1.xml or metacity-"
 "theme-2.xml"
 msgstr ""
-"Atribūtu \"version\" nevar izmantot failā metacity-theme-1.xml vai metacity-"
+"Atribūtu \"version\" nevar izmantot datnē metacity-theme-1.xml vai metacity-"
 "theme-2.xml"
 
 #: src/ui/theme-parser.c:3585
@@ -2475,7 +2475,7 @@ msgstr "<%s> šim motīvam norādīts divreiz"
 #: src/ui/theme-parser.c:4426
 #, c-format
 msgid "Failed to find a valid file for theme %s\n"
-msgstr "Neizdevās atrast derīgu failu motīvam %s\n"
+msgstr "Neizdevās atrast derīgu datņu motīvam %s\n"
 
 #: src/ui/theme-viewer.c:254
 msgid "_OK"
@@ -2500,7 +2500,7 @@ msgstr "Josla"
 
 #: src/ui/theme-viewer.c:425
 msgid "Normal Application Window"
-msgstr "Normāls lietotnes logs"
+msgstr "Parasts lietotnes logs"
 
 #: src/ui/theme-viewer.c:429
 msgid "Dialog Box"
@@ -2552,7 +2552,7 @@ msgstr "Motīvs \"%s\" ielādēts %g sekundēs\n"
 
 #: src/ui/theme-viewer.c:932
 msgid "Normal Title Font"
-msgstr "Normāls virsraksta fonts"
+msgstr "Parasts virsraksta fonts"
 
 #: src/ui/theme-viewer.c:938
 msgid "Small Title Font"
